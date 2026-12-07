@@ -64,7 +64,7 @@ For the second part of my analysis, I compared the Democratic and Republican can
 
 *Campaign Spending by Top Democratic and Republican Candidates*
 
-**![][image1]**
+![Campaign Spending by Party](party_spending_by_state.png)
 
 *Note. Each bar represents the reported campaign disbursements of the highest spending candidate from each major political party within the selected state. Data was collected from the Federal Election Commission.*
 
@@ -82,7 +82,7 @@ The second visualization includes independent expenditure data alongside campaig
 
 *Campaign Fundraising, Campaign Spending and Independent Expenditures by Candidate*
 
-**![][image2]**
+![Campaign and Outside Spending](campaign_outside_comparison.png)
 
 *Note. Financial amounts are displayed in millions of dollars. Outside support and opposition represent the independent expenditure records retrieved through the FEC Schedule E endpoint. These amounts may be incomplete.*
 
