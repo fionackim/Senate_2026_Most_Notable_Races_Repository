@@ -168,6 +168,20 @@ This visualization compares campaign receipts, campaign disbursements, outside s
 - This analysis focuses on four selected states and cannot be generalized to all U.S. Senate races.
 - Campaign spending alone cannot establish whether financial resources caused a particular election outcome.
 
+## Ethics and Responsible Data Collection
+
+I collected data through the Federal Election Commission's official API without crawling individual webpages. My candidate collection code includes an identifying User-Agent and pauses between requests.
+
+The complete raw API responses were excluded from this repository because they contain unnecessary personal information, including candidate addresses. My personal API key is also excluded.
+
+The repository includes the cleaned dataset, a smaller sample, a data dictionary and collection code to support transparency and reproducibility.
+
+The independent expenditure data is retrieved through live API requests, so results may change as additional financial reports become available.
+
+## AI Disclosure
+
+I used ChatGPT to assist with understanding the FEC API, troubleshooting Python code, organizing my analysis and drafting and revising project documentation.
+
 ## Data Sources
 
 - [Federal Election Commission](https://www.fec.gov/)
