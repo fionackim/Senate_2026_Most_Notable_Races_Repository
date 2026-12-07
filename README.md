@@ -32,27 +32,113 @@ The FEC's `receipts` field reports money received by a campaign. `disbursements`
 
 ## Collection and cleaning
 
-The notebook collects candidate financial totals from the FEC API for the 2026 Senate cycle in the four selected states. Requests use a descriptive User-Agent and pause between pages.
+The data was collected using the Federal Election Commission (FEC) OpenFEC API for the 2026 election cycle. The collection notebook retrieves candidate financial information for Iowa, Michigan, Ohio and Texas.
 
-The raw API response and full cleaned dataset are saved locally. The repository contains the notebook and a 12 row sample of the cleaned data. The full raw response is excluded because it includes unnecessary fields, including candidate address information.
+The data was cleaned using Python and pandas by selecting relevant financial variables, converting monetary values into numeric formats, standardizing dates and removing duplicate candidate IDs.
 
-## Analysis plan
+The full cleaned dataset contains 94 candidate records and is available in `data/processed/fec_2026_senate_clean.csv`. A smaller sample containing three records per state is also available in `data/sample/sample_clean.csv`.
 
-I will compare reported receipts and disbursements by state and party, identify candidates with the highest reported totals, and compare receipts with disbursements, as well as election results.
+Additional independent expenditure data was collected using the FEC Schedule E endpoint to compare outside spending supporting and opposing selected candidates.
 
-These figures represent the reports available when the data was collected. They may not reflect each candidate's final election cycle totals, and different candidates' reports may cover different time periods since this is an ongoing election that has not been fully been counted at the time of collection.
+## Analysis
 
+This project compares campaign fundraising and spending across four notable 2026 U.S. Senate races in Iowa, Michigan, Ohio and Texas.
+
+The analysis focuses on the following questions:
+
+- How do median campaign receipts and disbursements differ across the four states?
+- How do these comparisons change when excluding candidates with zero reported financial activity?
+- How does campaign spending compare between the highest spending Democratic and Republican candidates in each state?
+- How does outside spending supporting and opposing these candidates compare with their own campaign finances?
+
+Python, pandas and Matplotlib were used to analyze the data and create visualizations. Independent expenditure data was collected through the FEC Schedule E endpoint to provide additional context about outside spending.
+
+## How to run this project
+
+### Requirements
+
+- Python 3
+- Jupyter Notebook or JupyterLab
+- pandas
+- requests
+- matplotlib
+- FEC API key for collecting independent expenditure data
+
+Install the required Python libraries by running:
+
+    pip install pandas requests matplotlib jupyter
+
+### Instructions
+
+1. Clone or download this repository.
+2. Open the repository folder in Jupyter Notebook or JupyterLab.
+3. Open `Final Project Data Analysis.ipynb`.
+4. Run the cells in order from top to bottom.
+5. Enter an FEC API key when prompted to retrieve outside spending data.
+6. Review the resulting tables and visualizations.
+
+A free FEC API key can be obtained at https://api.open.fec.gov/developers/.
+
+The cleaned candidate dataset is already included in the repository. Running the original collection notebook is optional.
+
+### Repository contents
+
+- `senate_clean_and_collect_2026-3.ipynb`  
+  Collects and cleans candidate financial data from the FEC API.
+
+- `Final Project Data Analysis.ipynb`  
+  Analyzes campaign finances and generates visualizations.
+
+- `data/processed/`  
+  Contains the full cleaned candidate dataset.
+
+- `data/sample/`  
+  Contains a smaller sample of the cleaned dataset.
+
+- `party_spending_by_state.png`  
+  Compares the highest spending Democratic and Republican candidates in each state.
+
+- `campaign_outside_comparison.png`  
+  Compares campaign receipts, disbursements, outside support and outside opposition.
+
+- `proposal.md`  
+  Contains the revised project proposal.
+
+- `report.md`  
+  Contains the final written analysis.
+  
 ## Methods
 
-I used FEC candidate financial totals for 94 Senate candidate records from Iowa, Michigan, Ohio, and Texas, collected November 8, 2026. I compared receipts and disbursements by state, including a separate comparison for records with positive reported totals. I also identified the top-spending Democratic and Republican candidate in each state and compared their campaign and outside support and opposition totals.
+I analyzed 94 Senate candidate records using Python and pandas. I first checked the dataset for missing values, duplicate candidate IDs and the number of records per state.
 
-## Preliminary Findings
+I calculated median campaign receipts and disbursements for each state using all candidate records. I then repeated the analysis using only positive reported amounts to understand how zero values affected the results.
 
-Among records with positive reported totals, Iowa had the highest median receipts ($963,981.89) and spending ($961,344.34). Texas had the lowest median receipts ($12,961.43) and spending ($12,301.19), while Michigan and Ohio fell between them. These are preliminary comparisons of reported records; candidates’ reporting periods can differ, and the dataset includes both primary and general election candidates.
+Next, I identified the highest spending Democratic and Republican candidate in each state. I used the FEC Schedule E endpoint to collect independent expenditure data associated with these eight candidates and grouped the expenditures by support and opposition.
+
+Finally, I used Matplotlib to create two visualizations comparing campaign spending by party and campaign finances with outside spending.
+
+## Key Findings
+
+- Iowa had the highest median receipts ($963,981.89) and disbursements ($961,344.34) among candidates with positive reported amounts.
+- Texas had the lowest median receipts ($12,961.43) and disbursements ($12,301.19) among candidates with positive reported amounts.
+- The highest spending Democratic candidate spent more than the highest spending Republican candidate in all four states.
+- James Talarico of Texas reported the highest individual campaign spending at approximately $136.43 million.
+- Sherrod Brown of Ohio faced approximately $195.10 million in reported outside opposition spending in the retrieved records.
+
+## Visualizations
+
+### Campaign Spending by Party
+
+![Campaign spending by state](party_spending_by_state.png)
+
+This visualization compares the highest spending Democratic and Republican candidates in each state.
+
+### Campaign and Outside Spending
 
 ![Campaign and outside money by candidate](campaign_outside_comparison.png)
 
-*This figure compares reported campaign receipts and spending with outside support and opposition for the top Democratic and Republican spenders in each state.*
+This visualization compares campaign receipts, campaign disbursements, outside support and outside opposition for the eight selected candidates.
+
 ## Data dictionary
 
 | Field | Meaning |
@@ -73,4 +159,17 @@ Among records with positive reported totals, Iowa had the highest median receipt
 
 ## Limitations
 
-FEC candidate totals cover candidates who registered and filed financial reports; they may not include every person who appeared on a ballot. The FEC notes that its tables may not immediately reflect the newest filings. This project measures candidate campaign receipts and disbursements, not total election spending by all campaigns, parties and outside groups. Ohio's race was a special election because of JD Vance becoming Vice President, so its circumstances differ from the regularly scheduled Senate races in Iowa, Michigan and Texas.
+- The dataset includes both primary and general election candidates, so the highest spending candidates do not necessarily represent the final candidates on the November ballot.
+- Financial reporting periods differ across candidates, and the data may not reflect final election cycle totals.
+- Candidates with zero reported receipts or disbursements affect median calculations.
+- Outside spending includes both support and opposition throughout the election cycle, including primary elections.
+- The independent expenditure API requests retrieved up to 100 records per candidate, meaning some outside spending totals may be incomplete.
+- Ohio held a special election, making its circumstances different from the other three Senate races.
+- This analysis focuses on four selected states and cannot be generalized to all U.S. Senate races.
+- Campaign spending alone cannot establish whether financial resources caused a particular election outcome.
+
+## Data Sources
+
+- [Federal Election Commission](https://www.fec.gov/)
+- [OpenFEC API Documentation](https://api.open.fec.gov/developers/)
+- [FEC Independent Expenditures](https://www.fec.gov/help-candidates-and-committees/making-independent-expenditures/)
