@@ -130,7 +130,7 @@ Overall, this project helped me better understand how campaign finance informati
 
 ## **AI Disclosure**
 
-I used ChatGPT to help understand the Federal Election Commission's API, troubleshoot Python code,  and revise portions of this written report and revised proposal.
+I used ChatGPT to assist with understanding the FEC API, troubleshooting Python code, organizing my analysis and drafting and revising project documentation.
 
 ## **References**
 
